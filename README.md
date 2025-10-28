@@ -1,43 +1,61 @@
 # ERD sistem perpustakaan
-Gambaran erd untuk sistem perpustakaan yang berisi fungsi untuk meminjam buku
 
+Gambaran erd untuk sistem perpustakaan yang berisi fungsi untuk meminjam buku
 
 ## Preview
 ```mermaid
 erDiagram
-buku{
-    string nama
-    string penerbit
-    string tahun_terbit
-    string menulis
-    string nomer_Seri
+book{
+    int id
+    string title
+    string description
+    string serial_number
+    string author
+    string publisher
+    date publish_date
+    int bookshelfId
 }
 
-kategori{
-    string nama
+bookShelf{
+    int id
+    int number_of_books
 }
 
-rak_buku {
-    string nama
-    int jumlah_buku
+category_book{
+    int id
+    string name
+    int bookId
 }
 
-petugas {
-    string nama
-    string nomer_hp
-    string alamat
+officer{
+    int id
+    string name
+    string phone_number
+    string address 
 }
 
-peminjam{
-    string nama_peminjang
-    date tanggal_pinjam
-    data tanggal_pengembalian
-    string nama_petugas
+student{
+    int id
+    string name
+    string number_member
+    string type 
 }
 
-buku}o--o{rak_buku : ditaruh
-kategori|o--|{buku : memiliki
-peminjam||--|{buku : meminjam
-petugas||--|{peminjam : meminjamkan
+borrow{
+    int id
+    int officerId
+    int studentId
+    int bookId
+    date borrowing_date
+    date return_date
+    string status
+}
+
+bookShelf||--o{book : berisi
+book||--|{category_book : mempunyai
+borrow||--o{student : meminjam
+borrow||--o{officer : meminjamkan
+borrow||--o{book : berisi
+
 
 ```
