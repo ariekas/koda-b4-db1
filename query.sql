@@ -121,12 +121,13 @@ INSERT INTO borrow (officerId, studentId, bookId, borrowing_date, return_date, s
 (9, 9, 9, '2024-09-14', '2024-09-21', 'Returned'),
 (10, 10, 10, '2024-10-05', '2024-10-12', 'Borrowed');
 
+DELETE FROM borrow WHERE status = 'Returned';
 
-ALTER TABLE borrow ADD penalty DECIMAL
+ALTER TABLE borrow ADD penalty DECIMAL;
 
 CREATE TABLE review(
     id SERIAL PRIMARY KEY,
     review TEXT
-)
+);
 
-DROP TABLE review
+DROP TABLE review;
