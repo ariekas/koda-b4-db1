@@ -37,7 +37,7 @@ peminjam{
 
 buku}o--o{rak_buku : ditaruh
 kategori|o--|{buku : nama
-peminjam}o--o{buku : meminjam
+peminjam}|--|{buku : meminjam
 petugas}|--|{peminjam : meminjamkan
 
 ```
